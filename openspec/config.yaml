@@ -5,6 +5,9 @@ skillsScope: project
 
 # Project context
 context: |
+  Conventions: follow the rules in `docs/rules/rules/` that `CLAUDE.md` loads. This
+  block adds only what is specific to this product.
+
   Intention Horizon — a local-first habit-tracking PWA. Define intentions, group
   them by category, tick them off daily, track against a flexible target
   (N completions over M days). No backend: all state lives in IndexedDB (Dexie),

@@ -101,3 +101,34 @@ Non-trivial changes are driven through OpenSpec rather than ad-hoc instructions,
 - Commit messages auto-carry `Claude-Code-Version` / `OpenSpec-Version` trailers (via `prepare-commit-msg`), and `versions/claude-code` / `versions/openspec` hold the canonical, diffable per-tool version history — don't hand-edit either.
 
 When raising PRs record the version of claude code and openspec used in the development of the change in the description.
+
+## Engineering rules
+
+Follow the engineering rules, loaded here from `docs/rules/`. Say so before deviating.
+
+@docs/rules/rules/core.md
+@docs/rules/rules/security.md
+@docs/rules/rules/operations.md
+@docs/rules/rules/testing.md
+@docs/rules/rules/docs.md
+@docs/rules/rules/stack.md
+@docs/rules/rules/subsystems.md
+@docs/rules/rules/web.md
+@docs/rules/rules/app.md
+
+`docs/rules/` is vendored from github.com/prule/engineering-rules. **Never edit it here.** Change it upstream, then pull with `git subtree pull --prefix docs/rules https://github.com/prule/engineering-rules.git main --squash`. A PR that pulls it gets a merge commit, not a squash, so the `git-subtree-split` line survives for the next pull.
+
+## Deviations from the rules
+
+- No state library, React Router, Tailwind or shadcn/ui: `src/data/store.ts` is the only model and persistence layer, and routing is hash-based.
+
+## Not yet aligned with the rules
+
+These predate the engineering rules. They are gaps to close, not choices; do not copy them.
+
+- No `./run` script; CI calls the pnpm scripts directly, and no pre-push hook runs them.
+- No `.editorconfig`, duplication check or `pnpm audit`.
+- ESLint, not oxlint.
+- `noUncheckedIndexedAccess` is off, and external data isn't validated with Zod.
+- No `axe` check in the e2e journeys.
+- No in-app feedback.
