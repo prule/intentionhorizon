@@ -37,11 +37,16 @@ context: |
 # Per-artifact rules
 rules:
   proposal:
+    - Name the backlog item (B-n and outcome) the change delivers, and state what is out of scope.
     - Identify which screen(s) (EntryScreen/AnalyticsScreen/SettingsScreen) and which src/data/store.ts APIs are affected
     - Note whether the change touches the mock/real data-source split, migrateIntention() legacy shims, or the E2E seeding branch
   design:
     - Any new persisted field on an intention/completion must specify how migrateIntention() upgrades legacy rows read from storage
     - Call out impacts on the hydrate-then-sync-cache pattern (in-memory AppState vs. IndexedDB) if the change touches store.ts
   tasks:
+    - End with a task to run Verify (`CLAUDE.md`), then a task to tick once the draft PR's CI checks are green.
+    - tasks.md never edits `BACKLOG.md`. A follow-up goes in the design and the retro; the process steps in `CLAUDE.md` set the item's status.
     - Split e2e work using the Locator -> Task/Question -> Spec layering order, never combining a locator addition with spec assertions in one task
     - Include a task to update the relevant capability spec under openspec/specs/ if behavior changes
+  specs:
+    - Every "We know it's done when" check of the backlog item is covered by at least one scenario.

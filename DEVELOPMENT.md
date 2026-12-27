@@ -236,6 +236,9 @@ claude
 
 ### The four-step OpenSpec loop
 
+The full process, from a [backlog](BACKLOG.md) item to a merged PR and a retro, is in
+[CLAUDE.md](CLAUDE.md). These are its OpenSpec steps.
+
 Run these as slash commands inside a Claude Code session:
 
 1. **`/openspec-explore`** — _(optional)_ think through an idea, investigate a
