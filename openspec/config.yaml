@@ -1,5 +1,8 @@
 schema: spec-driven
 
+# Keep the OpenSpec skills in this repo; without this, `openspec update` may move them to the home folder.
+skillsScope: project
+
 # Project context
 context: |
   Intention Horizon — a local-first habit-tracking PWA. Define intentions, group
