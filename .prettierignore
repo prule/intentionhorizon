@@ -26,3 +26,6 @@ intention-horizon-handoff/
 IntentionHorizon.md
 
 coverage
+
+# Vendored from prule/engineering-rules; never reformat it here.
+docs/rules/

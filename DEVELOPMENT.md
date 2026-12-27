@@ -221,7 +221,7 @@ Requirements on this project move constantly, so every non-trivial change is
 driven as a **spec-driven change** rather than an ad-hoc chat instruction. The
 loop is: _propose a spec → implement against it → archive it._ [OpenSpec](https://github.com/Fission-AI/OpenSpec)
 holds the specs under [`openspec/`](openspec); [Claude Code](https://www.anthropic.com/claude-code)
-does the mechanical work through the `/opsx` slash commands.
+does the mechanical work through OpenSpec's `openspec-*` skills.
 
 ### Start Claude Code
 
@@ -231,25 +231,28 @@ Inside the container terminal:
 claude
 ```
 
-(First run asks you to authenticate.) The project's `/opsx` commands and the
-matching skills live in [`.claude/`](.claude), so they're available immediately.
+(First run asks you to authenticate.) The project's `openspec-*` skills live in
+[`.agents/skills/`](.agents/skills), linked from `.claude/skills/`, so they're available immediately.
 
 ### The four-step OpenSpec loop
 
+The full process, from a [backlog](BACKLOG.md) item to a merged PR and a retro, is in
+[CLAUDE.md](CLAUDE.md). These are its OpenSpec steps.
+
 Run these as slash commands inside a Claude Code session:
 
-1. **`/opsx:explore`** — _(optional)_ think through an idea, investigate a
+1. **`/openspec-explore`** — _(optional)_ think through an idea, investigate a
    problem, or clarify requirements before committing to a change.
-2. **`/opsx:propose <name-or-description>`** — create a new change under
+2. **`/openspec-propose <name-or-description>`** — create a new change under
    `openspec/changes/<name>/` and generate its artifacts:
    - `proposal.md` — what & why
    - `design.md` — how
    - `tasks.md` — the implementation steps
    - plus the spec deltas
      Under the hood this runs `openspec new change` and `openspec status`.
-3. **`/opsx:apply`** — implement the change: work through `tasks.md`, editing
+3. **`/openspec-apply-change`** — implement the change: work through `tasks.md`, editing
    real source and tests until the change is complete and green.
-4. **`/opsx:archive`** — once implemented and verified, move the change into
+4. **`/openspec-archive-change`** — once implemented and verified, move the change into
    `openspec/changes/archive/` (dated, e.g.
    `2026-06-14-add-update-notification`) and fold its deltas into the living
    specs under `openspec/specs/`.
@@ -274,8 +277,8 @@ implemented against a written contract.
 A typical change, end to end:
 
 ```text
-/opsx:explore        # (optional) clarify the idea
-/opsx:propose add-streak-badge
-/opsx:apply          # implement tasks.md; run pnpm test:unit && pnpm e2e
-/opsx:archive        # dated archive + specs updated
+/openspec-explore          # (optional) clarify the idea
+/openspec-propose add-streak-badge
+/openspec-apply-change     # implement tasks.md; run pnpm test:unit && pnpm e2e
+/openspec-archive-change   # dated archive + specs updated
 ```
