@@ -1,5 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>prule/renovate-config:node"],
-  "packageRules": [{ "matchFileNames": ["docs/rules/**"], "enabled": false }]
+  "extends": ["github>prule/renovate-config"]
 }
