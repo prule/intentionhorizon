@@ -21,7 +21,7 @@ The `engineering-rules` `README.md` says which files to load together. A stack f
 
 - `./run` at the root, Bash with `set -euo pipefail`, shellcheck-clean, with at least these tasks: `setup` (install pinned tools and dependencies, register hooks; safe to rerun), `dev`, `build`, `test` (format and fix, lint, unit tests), `verify` (check-only lint, build, every test; never rewrites when `CI` is set). A task that cannot apply exits 1 with a one-line reason. Each task calls the build tool's own task, whose config holds the commands.
 - CI and the pre-push hook call `./run verify`, never the tools directly.
-- When only Markdown or workflow files changed since `origin/main`, `./run verify` runs just the format and docs checks, and `sonar-check` is skipped: `docs/rules/scripts/light-checks.sh` decides, given a regex for Markdown that tests or the build read. CI skips other Markdown with `paths-ignore`.
+- When only Markdown, workflows or `portfolio.json` changed since `origin/main`, `./run verify` runs just the format and docs checks, and `sonar-check` is skipped: `docs/rules/scripts/light-checks.sh` decides, given a regex for Markdown that tests or the build read. CI skips other Markdown with `paths-ignore`.
 - `.githooks/pre-commit` formats and re-stages only the staged files. `./run setup` registers it with `git config core.hooksPath .githooks`. Use another hook only where the stack's **format** role names one.
 - Commit an `.editorconfig`. Every Dockerfile passes `hadolint`.
 - A root `sonar-project.properties` naming sources, tests and the coverage report.

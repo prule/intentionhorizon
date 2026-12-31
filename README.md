@@ -63,12 +63,12 @@ Don't write `@` before the path: Claude Code would then load the file in every s
 
 ## Light checks
 
-Tests can't find a fault in a docs-only change, so `./run verify` skips them when only Markdown or workflow files changed. `scripts/light-checks.sh` decides, and a project calls its vendored copy:
+Tests can't find a fault in a docs-only change, so `./run verify` skips them when only Markdown, workflow files or root `portfolio.json` changed. `scripts/light-checks.sh` decides, and a project calls its vendored copy:
 
 ```bash
 verify)
   if docs/rules/scripts/light-checks.sh; then
-    echo "verify: only docs or workflows changed: light checks only, sonar-check not needed"
+    echo "verify: only docs, workflows or portfolio.json changed: light checks only, sonar-check not needed"
     pnpm run verify:light # the format check, plus any check of the docs themselves
   else
     pnpm run verify

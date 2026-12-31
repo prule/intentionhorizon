@@ -48,7 +48,8 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         ["README.md"],
         ["docs/a new ünicode.md"],
         [".github/workflows/ci.yml"],
-        ["README.md", ".github/workflows/ci.yaml"],
+        ["portfolio.json"],
+        ["README.md", ".github/workflows/ci.yaml", "portfolio.json"],
     ],
 )
 def test_docs_and_workflows_are_light(repo: Path, paths: list[str]) -> None:
@@ -60,7 +61,14 @@ def test_docs_and_workflows_are_light(repo: Path, paths: list[str]) -> None:
 
 @pytest.mark.parametrize(
     "path",
-    ["src/app.ts", "run", "package.json", ".github/scripts/build.sh", "notes.md.ts"],
+    [
+        "src/app.ts",
+        "run",
+        "package.json",
+        "nested/portfolio.json",
+        ".github/scripts/build.sh",
+        "notes.md.ts",
+    ],
 )
 def test_any_other_file_needs_every_check(repo: Path, path: str) -> None:
     write(repo, "README.md", path)
