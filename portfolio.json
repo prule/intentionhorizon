@@ -1,0 +1,9 @@
+{
+  "name": "Intention",
+  "description": "A daily journal for setting intentions and reflecting — capture what matters and watch how your days unfold.",
+  "url": "https://intention.vamonossoftware.com/#/journal",
+  "github": "https://github.com/prule/intentionhorizon",
+  "screenshot": "screenshots/intention.webp",
+  "screenshotAlt": "Intention journal screenshot",
+  "order": 12
+}
