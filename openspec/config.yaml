@@ -45,7 +45,7 @@ rules:
     - Call out impacts on the hydrate-then-sync-cache pattern (in-memory AppState vs. IndexedDB) if the change touches store.ts
   tasks:
     - End with a task to run Verify (`CLAUDE.md`), then a task to tick once the draft PR's CI checks are green.
-    - tasks.md never edits `BACKLOG.md`. A follow-up goes in the design and the retro; the process steps in `CLAUDE.md` set the item's status.
+    - tasks.md never edits `BACKLOG.md`. A follow-up goes in the design and the retro; the process steps in `docs/rules/process/backlog-item.md` set the item's status.
     - Split e2e work using the Locator -> Task/Question -> Spec layering order, never combining a locator addition with spec assertions in one task
     - Include a task to update the relevant capability spec under openspec/specs/ if behavior changes
   specs:
