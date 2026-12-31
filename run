@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Project tasks: ./run <task>
+#
+#   setup    install dependencies, the e2e browser and the git hooks
+#   dev      start the dev server
+#   build    type check, build into dist/ and write dist/version.json
+#   test     format and fix, lint, type check and run unit tests
+#   verify   the done-check: check only, never rewrites
+set -euo pipefail
+cd "$(dirname "$0")"
+
+task="${1:-help}"
+
+verify() {
+  shellcheck run
+  pnpm run verify
+}
+
+case "$task" in
+  setup)
+    pnpm install --frozen-lockfile
+    pnpm exec husky
+    pnpm exec playwright install ${CI:+--with-deps} chromium
+    ;;
+  dev | build) pnpm run "$task" ;;
+  test)
+    shellcheck run
+    pnpm run test
+    ;;
+  verify)
+    if docs/rules/scripts/light-checks.sh; then
+      echo "verify: only docs, workflows or portfolio.json changed: light checks only, sonar-check not needed"
+      pnpm run verify:light
+    else
+      verify
+    fi
+    ;;
+  help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "unknown task: $task" >&2; "$0" help >&2; exit 2 ;;
+esac
