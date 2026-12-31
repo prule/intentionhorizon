@@ -81,6 +81,16 @@ verify)
 - The build tool's own full task, here `pnpm run verify`, still runs everything.
 - A workflow file is only format-checked locally, so run any script it changes by hand.
 
+## Version file
+
+Web apps and static sites expose their deployed version at `/version.json` (`{ "version", "commit", "builtAt" }`), written at build or deploy time by `scripts/write-version.sh`:
+
+```bash
+docs/rules/scripts/write-version.sh dist/version.json
+```
+
+It reads `version` from `package.json`, `version.txt` or the latest git tag, and `commit` from `git describe --always --dirty` (falling back to `CF_PAGES_COMMIT_SHA` or `GITHUB_SHA`). Serve `/version.json` with `Cache-Control: no-cache`, exclude it from PWA precaching, and gitignore it when written into a static `public/` directory.
+
 ## Why this shape
 
 Experiments with Claude Code found that about 1,000 words of concrete rules did everything a 22,000-word set of pages did, on a JVM service and a React PWA, for 15–16% less. A rule written as a summary ("Renovate, as a role") was ignored. The same rule written as a file to create ("`renovate.json` with `config:recommended`") was followed every time.
