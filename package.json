@@ -7,7 +7,7 @@
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && docs/rules/scripts/write-version.sh dist/version.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && prettier --check .",
     "format": "eslint --fix . && prettier --write .",
