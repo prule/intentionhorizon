@@ -906,7 +906,16 @@ export function SettingsScreen({
           letterSpacing: '0.01em',
         }}
       >
-        {formatVersion(__APP_VERSION__, __GIT_SHA__)}
+        <h2 style={{ margin: 0, fontSize: 'inherit', fontWeight: 600 }}>About Intention Horizon</h2>
+        <div>Version {formatVersion(__APP_VERSION__, __GIT_SHA__)}</div>
+        <a
+          href="https://github.com/prule/intentionhorizon"
+          target="_blank"
+          rel="noreferrer"
+          style={{ color: 'inherit' }}
+        >
+          Source on GitHub
+        </a>
       </div>
 
       <IntentionEditor

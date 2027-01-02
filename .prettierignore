@@ -29,3 +29,6 @@ coverage
 
 # Vendored from prule/engineering-rules; never reformat it here.
 docs/rules/
+
+# Written by release-please.
+CHANGELOG.md

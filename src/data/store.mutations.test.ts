@@ -178,10 +178,11 @@ describe('analytics', () => {
     const total = byDay.reduce((n, b) => n + b.value, 0);
     expect(total).toBe(4); // Read 0,1,2 (3) + Walk 0 (1); Walk -10 is outside the 7-day range
 
-    // year grouping collapses to a single bucket for a short range
+    // year grouping gives one bucket per calendar year: two in the first days of January
     const byYear = aggregate(null, 'year', 7);
-    expect(byYear).toHaveLength(1);
-    expect(byYear[0].value).toBe(total);
+    const years = new Set([-6, 0].map((n) => addDays(today(), n).getFullYear()));
+    expect(byYear).toHaveLength(years.size);
+    expect(byYear.reduce((n, b) => n + b.value, 0)).toBe(total);
   });
 
   it('streaks counts current (with today-grace), best, and rate', () => {
