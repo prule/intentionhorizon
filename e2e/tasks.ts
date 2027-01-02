@@ -1,10 +1,11 @@
 import { Task, Wait } from '@serenity-js/core';
-import { Click, Enter, isVisible, Navigate } from '@serenity-js/web';
+import { Click, Enter, isVisible, Key, Navigate, Press } from '@serenity-js/web';
 import { not } from '@serenity-js/assertions';
 import {
   byTestId,
   categoryEditButton,
   filterChip,
+  infoItem,
   intentionRow,
   monthPickerOption,
   settingsRow,
@@ -199,4 +200,44 @@ export const FilterInsightsBy = {
   intention: (name: string): Task =>
     Task.where(`#actor filters Insights by "${name}"`, Click.on(filterChip(name))),
   all: (): Task => Task.where('#actor clears the Insights filter', Click.on(filterChip('All'))),
+};
+
+/** Open the phone's More menu from the tab bar. */
+export const OpenTheMoreMenu = {
+  now: (): Task =>
+    Task.where(
+      '#actor opens the More menu',
+      Click.on(byTestId('tab-more')),
+      Wait.until(byTestId('more-dialog'), isVisible()),
+    ),
+};
+
+/** Open About or Send feedback from the menu that is showing. */
+export const OpenFromTheMenu = {
+  the: (panel: 'about' | 'feedback'): Task =>
+    Task.where(
+      `#actor opens ${panel} from the menu`,
+      Click.on(infoItem(panel)),
+      Wait.until(byTestId(`${panel}-dialog`), isVisible()),
+    ),
+};
+
+/** Close the open dialog with the keyboard. */
+export const PressEscape = {
+  toClose: (panel: 'about' | 'feedback'): Task =>
+    Task.where(
+      `#actor closes ${panel} with Escape`,
+      Press.the(Key.Escape),
+      Wait.until(byTestId(`${panel}-dialog`), not(isVisible())),
+    ),
+};
+
+/** Write a message in the open feedback form and send it. */
+export const SendFeedback = {
+  saying: (message: string): Task =>
+    Task.where(
+      `#actor sends the feedback "${message}"`,
+      Enter.theValue(message).into(byTestId('feedback-message')),
+      Click.on(byTestId('feedback-send')),
+    ),
 };

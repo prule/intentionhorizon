@@ -1,5 +1,5 @@
 import { Question } from '@serenity-js/core';
-import { Attribute, Page, Text } from '@serenity-js/web';
+import { Attribute, Page, Text, Value } from '@serenity-js/web';
 import {
   byTestId,
   categorySections,
@@ -120,4 +120,16 @@ export const TotalsSum = {
       const text = await Text.of(byTestId('totals-sum')).answeredBy(actor);
       return Number(text?.trim() ?? '0');
     }),
+};
+
+/** What the About dialog says. */
+export const AboutText = {
+  shown: () => Text.of(byTestId('about-dialog')).describedAs('the About dialog text'),
+};
+
+/** The state of the feedback form and its confirmation. */
+export const Feedback = {
+  draft: () => Value.of(byTestId('feedback-message')).describedAs('the feedback draft'),
+  problem: () => Text.of(byTestId('feedback-problem')).describedAs('the feedback error'),
+  notice: () => Text.of(byTestId('info-notice')).describedAs('the confirmation'),
 };

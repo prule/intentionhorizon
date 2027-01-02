@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Setting the app version at release, injecting it and the commit into the bundle, and displaying them on the Manage screen, with a safe fallback when git metadata is absent.
+Setting the app version at release, injecting it and the commit into the bundle, and displaying them in About, with a safe fallback when git metadata is absent.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ The build SHALL inject the short commit hash of the built `HEAD` alongside the v
 
 - **WHEN** the app is built at commit `a1b2c3d`
 - **THEN** the short hash `a1b2c3d` is available to the app as a build-time constant
-- **AND** it is displayed next to the version (e.g. `1.118.0 · a1b2c3d`)
+- **AND** it is displayed with the version
 
 ### Requirement: Build-time injection via Vite define
 
@@ -50,11 +50,16 @@ When git metadata cannot be read (e.g. a non-git source tarball, or `git` not on
 - **THEN** the build completes successfully
 - **AND** the app displays the version alone
 
-### Requirement: Version shown on the Manage screen
+### Requirement: Version shown in About
 
-The Manage screen SHALL end with an About section showing the version, the short commit hash and a link to the source on GitHub.
+About SHALL open from the app's menu on every screen: the sidebar on a wide viewport, and the More menu in the tab bar on a narrow one. It SHALL show the version, the short commit hash and a link to the source on GitHub.
 
-#### Scenario: Manage screen shows the version line
+#### Scenario: About from the sidebar
 
-- **WHEN** the user opens the Manage screen
-- **THEN** "About Intention Horizon" shows the version and short commit hash, with a "Source on GitHub" link
+- **WHEN** the user chooses "About" in the sidebar
+- **THEN** the "About Intention Horizon" dialog shows the version and short commit hash, with a "Source on GitHub" link
+
+#### Scenario: About on a phone
+
+- **WHEN** the user opens More in the tab bar and chooses "About"
+- **THEN** the same dialog opens in place of the menu

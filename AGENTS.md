@@ -60,9 +60,9 @@ This module is the entire app's model and persistence layer — everything else 
 
 `src/screens/` holds the three tab bodies (`EntryScreen`, `AnalyticsScreen`, `SettingsScreen`) plus `Guide.tsx` (in-app help overlay). `src/components/` holds shared chrome (`ui.tsx` — TabBar/Sidebar/primitives, `ConsentBanner`, `UpdateBanner`, `Icon`). All of them call into `src/data/store.ts` directly for reads and mutations, then call the `bump`/`version` callback passed down from `App.tsx` to force a re-render (there's no reactive subscription — mutations are synchronous and the caller re-renders explicitly).
 
-### Versioning: `vite.config.ts` + `src/version.ts`
+### Versioning: `vite.config.ts` + `src/components/AppInfo.tsx`
 
-release-please sets the version: never bump it by hand. Each push to `main` opens or updates a release PR; merging that PR bumps `package.json`, writes `CHANGELOG.md` and tags the release. The version and the commit are baked in as the compile-time constants `__APP_VERSION__` and `__GIT_SHA__`, and shown under About on the Manage screen.
+release-please sets the version: never bump it by hand. Each push to `main` opens or updates a release PR; merging that PR bumps `package.json`, writes `CHANGELOG.md` and tags the release. The version and the commit are baked in as the compile-time constants `__APP_VERSION__` and `__GIT_SHA__`, and shown in About, which opens from the sidebar or, on a phone, the tab bar's More menu. Send feedback sits beside it and posts to a Google Form (`src/feedback.ts`); `e2e/fixtures.ts` replaces that form in every test.
 
 ### E2E tests: Playwright + Serenity/JS Screenplay pattern
 
@@ -149,4 +149,3 @@ These predate the engineering rules. They are gaps to close, not choices; do not
 - ESLint, not oxlint.
 - `noUncheckedIndexedAccess` is off, and external data isn't validated with Zod.
 - No `axe` check in the e2e journeys.
-- No in-app feedback.

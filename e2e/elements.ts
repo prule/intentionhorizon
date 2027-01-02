@@ -63,3 +63,11 @@ export const monthPickerOption = (label: string) =>
   PageElement.located(
     By.css(`[data-testid="month-picker-option"][data-period-label="${label}"]`),
   ).describedAs(`the "${label}" month picker option`);
+
+/** The About or Send feedback item in whichever menu is showing: the sidebar or More. */
+export const infoItem = (panel: 'about' | 'feedback') =>
+  PageElement.located(
+    By.css(
+      `.app-sidebar [data-testid="open-${panel}"], dialog[open] [data-testid="open-${panel}"]`,
+    ),
+  ).describedAs(`the ${panel} menu item`);
