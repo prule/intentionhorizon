@@ -63,12 +63,12 @@ Don't write `@` before the path: Claude Code would then load the file in every s
 
 ## Light checks
 
-Tests can't find a fault in a docs-only change, so `./run verify` skips them when only Markdown, workflow files or root `portfolio.json` changed. `scripts/light-checks.sh` decides, and a project calls its vendored copy:
+Tests can't find a fault in a change to docs or an app icon, so `./run verify` skips them when only Markdown, images (png, svg, ico, icns, jpg, jpeg, webp), workflow files or root `portfolio.json` changed. `scripts/light-checks.sh` decides, and a project calls its vendored copy:
 
 ```bash
 verify)
   if docs/rules/scripts/light-checks.sh; then
-    echo "verify: only docs, workflows or portfolio.json changed: light checks only, sonar-check not needed"
+    echo "verify: only docs, images, workflows or portfolio.json changed: light checks only, sonar-check not needed"
     pnpm run verify:light # the format check, plus any check of the docs themselves
   else
     pnpm run verify
@@ -76,7 +76,7 @@ verify)
   ;;
 ```
 
-- When the tests or the build read some Markdown, such as a blog's posts, pass a regex for it: `light-checks.sh '^content/'`.
+- When the tests, the build or a scan read some Markdown or images, such as a blog's posts or the images that `src/` imports, pass a regex for their paths: `light-checks.sh '^(content|src)/'`. Every changed path that matches needs every check, so keep an app icon's folder out of it.
 - In CI, add `paths-ignore: ['**.md']` under both `pull_request` and `push`, unless the build reads Markdown. Don't add it to a check that branch protection requires: GitHub leaves a skipped required check pending, which blocks the merge.
 - The build tool's own full task, here `pnpm run verify`, still runs everything.
 - A workflow file is only format-checked locally, so run any script it changes by hand.

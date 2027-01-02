@@ -38,7 +38,10 @@ def run_script(
 
 
 @pytest.fixture
-def repo(tmp_path: Path) -> Path:
+def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    # A git hook sets these, and they would point the test's git at the real repo.
+    for name in ("GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE", "GIT_PREFIX"):
+        monkeypatch.delenv(name, raising=False)
     git(tmp_path, "init", "-b", "main")
     (tmp_path / "README.md").write_text("# test\n")
     git(tmp_path, "add", "-A")
