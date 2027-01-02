@@ -50,9 +50,11 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         [".github/workflows/ci.yml"],
         ["portfolio.json"],
         ["README.md", ".github/workflows/ci.yaml", "portfolio.json"],
+        ["build/icon.svg", "build/icon.png", "build/icon.ico", "build/icon.icns"],
+        ["docs/a.jpg", "docs/b.jpeg", "docs/c.webp"],
     ],
 )
-def test_docs_and_workflows_are_light(repo: Path, paths: list[str]) -> None:
+def test_docs_images_and_workflows_are_light(repo: Path, paths: list[str]) -> None:
     write(repo, *paths)
     assert is_light(repo)
     commit(repo)
@@ -68,10 +70,12 @@ def test_docs_and_workflows_are_light(repo: Path, paths: list[str]) -> None:
         "nested/portfolio.json",
         ".github/scripts/build.sh",
         "notes.md.ts",
+        "icon.svg.ts",
+        "png",
     ],
 )
 def test_any_other_file_needs_every_check(repo: Path, path: str) -> None:
-    write(repo, "README.md", path)
+    write(repo, "README.md", "build/icon.png", path)
     assert not is_light(repo)
     commit(repo)
     assert not is_light(repo)
@@ -106,8 +110,9 @@ def test_a_missing_origin_main_needs_every_check(repo: Path) -> None:
     assert not is_light(repo)
 
 
-def test_markdown_matching_the_regex_needs_every_check(repo: Path) -> None:
-    write(repo, "README.md", "content/post.md")
+@pytest.mark.parametrize("path", ["content/post.md", "content/photo.png"])
+def test_a_path_matching_the_regex_needs_every_check(repo: Path, path: str) -> None:
+    write(repo, "README.md", path)
     assert is_light(repo)
     assert is_light(repo, "^src/")
     assert not is_light(repo, "^content/")
