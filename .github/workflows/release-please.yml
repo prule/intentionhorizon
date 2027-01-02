@@ -1,0 +1,20 @@
+name: release-please
+
+# Opens or updates a release PR from the Conventional Commits on every push to main.
+# Merging that PR sets the version in package.json, writes CHANGELOG.md and tags the release.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

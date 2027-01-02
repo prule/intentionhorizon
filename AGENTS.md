@@ -62,7 +62,7 @@ This module is the entire app's model and persistence layer — everything else 
 
 ### Versioning: `vite.config.ts` + `src/version.ts`
 
-App version is derived from git at build time, not hand-bumped: minor = count of first-parent commits on `main` (so each merge counts once), baked in as `__APP_VERSION__`/`__GIT_SHA__` compile-time constants. Falls back to a `dev` marker if git is unavailable.
+release-please sets the version: never bump it by hand. Each push to `main` opens or updates a release PR; merging that PR bumps `package.json`, writes `CHANGELOG.md` and tags the release. The version and the commit are baked in as the compile-time constants `__APP_VERSION__` and `__GIT_SHA__`, and shown under About on the Manage screen.
 
 ### E2E tests: Playwright + Serenity/JS Screenplay pattern
 

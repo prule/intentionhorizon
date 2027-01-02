@@ -2,25 +2,23 @@
 
 ## Purpose
 
-Computing an app version and short commit hash from git history at build time, injecting them into the bundle, and displaying them on the Manage screen with a safe fallback when git metadata is absent.
+Setting the app version at release, injecting it and the commit into the bundle, and displaying them on the Manage screen, with a safe fallback when git metadata is absent.
 
 ## Requirements
 
-### Requirement: Version derived from git at build time
+### Requirement: Version set by the release
 
-The build SHALL compute the app version from git history rather than from a stored version string. The version's minor number MUST be the count of commits on `main`'s first-parent history, and the major number MUST be a hand-set constant. Feature branches MUST NOT change how the version is computed.
+The app version SHALL be the `version` in `package.json`, read at build time. Only release-please's release pull request SHALL change it, from the Conventional Commits merged to `main` since the last release.
 
-#### Scenario: Version computed from main's commit count
+#### Scenario: Version read from the release
 
-- **WHEN** the app is built from a checkout whose `main` first-parent history has N commits
-- **THEN** the version's minor number is N
-- **AND** the version is formatted as `v<major>.<minor>` (e.g. `v1.42`)
+- **WHEN** the app is built with `version` `1.118.0` in `package.json`
+- **THEN** the app's version is `1.118.0`
 
-#### Scenario: Branch build reflects main's count, not the branch's
+#### Scenario: A merge that is not released
 
-- **WHEN** the app is built from a feature branch
-- **THEN** the minor number is still computed from `main`'s first-parent history
-- **AND** no version string is read from or written to the branch
+- **WHEN** a pull request is merged to `main` and the release pull request is not
+- **THEN** the version is unchanged, and the commit tells the two builds apart
 
 ### Requirement: Short commit hash injected
 
@@ -30,7 +28,7 @@ The build SHALL inject the short commit hash of the built `HEAD` alongside the v
 
 - **WHEN** the app is built at commit `a1b2c3d`
 - **THEN** the short hash `a1b2c3d` is available to the app as a build-time constant
-- **AND** it is displayed next to the version (e.g. `v1.42 · a1b2c3d`)
+- **AND** it is displayed next to the version (e.g. `1.118.0 · a1b2c3d`)
 
 ### Requirement: Build-time injection via Vite define
 
@@ -44,19 +42,19 @@ Version and commit-hash values SHALL be injected as build-time constants via Vit
 
 ### Requirement: Graceful fallback when git metadata is unavailable
 
-When git metadata cannot be read (e.g. a shallow checkout, a non-git source tarball, or `git` not on PATH), the build SHALL NOT fail; it MUST substitute a safe development marker.
+When git metadata cannot be read (e.g. a non-git source tarball, or `git` not on PATH), the build SHALL NOT fail; the commit hash MUST be empty.
 
-#### Scenario: Missing git falls back to a dev marker
+#### Scenario: Missing git leaves out the commit
 
-- **WHEN** the build runs where git history or the `git` binary is unavailable
+- **WHEN** the build runs where the `git` binary or the repository is unavailable
 - **THEN** the build completes successfully
-- **AND** the app displays a fallback marker (e.g. `dev`) instead of a git-derived version
+- **AND** the app displays the version alone
 
 ### Requirement: Version shown on the Manage screen
 
-The Manage screen SHALL display the version and short commit hash in an unobtrusive location.
+The Manage screen SHALL end with an About section showing the version, the short commit hash and a link to the source on GitHub.
 
 #### Scenario: Manage screen shows the version line
 
 - **WHEN** the user opens the Manage screen
-- **THEN** a version line showing the version and short commit hash is visible
+- **THEN** "About Intention Horizon" shows the version and short commit hash, with a "Source on GitHub" link

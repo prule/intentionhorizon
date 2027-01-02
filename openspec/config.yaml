@@ -31,8 +31,7 @@ context: |
   pre-commit hook (Prettier via lint-staged) — never hand-format. Commit
   messages auto-carry Claude-Code-Version/OpenSpec-Version trailers; PR
   descriptions should record the Claude Code and OpenSpec versions used.
-  App version is derived from git history at build time (src/version.ts),
-  never hand-bumped.
+  release-please sets the app version in package.json; never bump it by hand.
 
 # Per-artifact rules
 rules:
