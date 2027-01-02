@@ -49,11 +49,27 @@ export const { describe, it, test, beforeEach, beforeAll, afterEach, afterAll, e
   useFixtures<{
     /** Override the seed for a specific test before the actor opens the app. */
     seed: E2ESeedSpec;
+    /** False makes the stand-in feedback form unreachable. */
+    feedbackOnline: boolean;
+    /** The messages the stand-in feedback form received. */
+    feedbackReceived: string[];
     /** Auto fixture: opens the freshly-seeded app on the Journal screen per test. */
     openApp: void;
   }>({
     seed: [defaultSeed, { option: true }],
-    page: async ({ page, seed }, use) => {
+    feedbackOnline: [true, { option: true }],
+    // eslint-disable-next-line no-empty-pattern -- Playwright requires a destructured first argument
+    feedbackReceived: async ({}, use) => {
+      await use([]);
+    },
+    page: async ({ page, seed, feedbackOnline, feedbackReceived }, use) => {
+      // Stands in for the Google Form in every test, so none ever sends to it.
+      await page.route('https://docs.google.com/**', async (route) => {
+        if (!feedbackOnline) return route.abort('internetdisconnected');
+        const fields = new URLSearchParams(route.request().postData() ?? '');
+        feedbackReceived.push(fields.get('entry.1447915239') ?? '');
+        return route.fulfill({ status: 200, body: '' });
+      });
       await page.addInitScript((s) => {
         (window as unknown as { __IH_E2E_SEED__: E2ESeedSpec }).__IH_E2E_SEED__ = s;
         // Pre-decide analytics consent so the first-run consent banner never

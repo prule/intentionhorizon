@@ -140,6 +140,30 @@ export const Icon: Record<string, IconFn> = {
       <circle cx="12" cy="16.6" r="1.05" fill="currentColor" />
     </svg>
   ),
+  info: (p) => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" {...p}>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M12 11.2v5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <circle cx="12" cy="7.8" r="1.05" fill="currentColor" />
+    </svg>
+  ),
+  feedback: (p) => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" {...p}>
+      <path
+        d="M6 4.5h12a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-6L7.5 20v-3.5H6A2.5 2.5 0 0 1 3.5 14V7A2.5 2.5 0 0 1 6 4.5z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+  more: (p) => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...p}>
+      <circle cx="5.5" cy="12" r="1.7" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" />
+      <circle cx="18.5" cy="12" r="1.7" fill="currentColor" />
+    </svg>
+  ),
   arrowUp: (p) => (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" {...p}>
       <path

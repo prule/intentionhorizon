@@ -167,6 +167,7 @@ button.ih-btn {
 }
 
 input.ih-input,
+textarea.ih-input,
 select.ih-select {
   font-family: var(--sans);
   font-size: 16px;
@@ -182,6 +183,7 @@ select.ih-select {
     box-shadow 0.15s ease;
 }
 input.ih-input:focus,
+textarea.ih-input:focus,
 select.ih-select:focus {
   border-color: var(--ink-3);
   box-shadow: 0 0 0 3px oklch(0.6 0.02 70 / 0.08);
@@ -405,6 +407,122 @@ select.ih-select:focus {
   .ih-sheet-grab {
     display: none;
   }
+}
+
+/* ── About, Send feedback and the More menu ── (looks like .ih-sheet) */
+.info-dialog {
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88%;
+  margin: 0;
+  padding: 22px 20px calc(20px + env(safe-area-inset-bottom));
+  border: none;
+  border-radius: 26px 26px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 -10px 40px oklch(0.3 0.02 70 / 0.18);
+  font-size: 14.5px;
+  line-height: 1.5;
+  animation: sheetIn 0.34s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.info-dialog::backdrop {
+  background: oklch(0.3 0.02 70 / 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+@media (min-width: 880px) {
+  .info-dialog {
+    inset: 0;
+    width: 448px;
+    max-height: 84vh;
+    margin: auto;
+    border-radius: 22px;
+    box-shadow: var(--shadow-pop);
+    animation-name: popIn;
+  }
+}
+.info-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+.info-dialog p {
+  margin: 0 0 14px;
+  color: var(--ink-2);
+}
+.info-dialog a {
+  color: inherit;
+}
+.info-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.info-dialog textarea {
+  resize: vertical;
+}
+.info-dialog .info-problem {
+  color: oklch(0.5 0.14 20);
+}
+.info-dialog .nav-item {
+  color: var(--ink-2);
+}
+.info-menu {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -14px;
+}
+.info-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+.info-actions .consent-decline {
+  background: var(--bg-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line-soft);
+}
+.info-actions .consent-accept {
+  background: var(--ink);
+  color: #fff;
+}
+.info-actions .consent-accept:disabled {
+  background: var(--line);
+  color: var(--ink-2);
+  cursor: default;
+}
+.about-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+  margin: 0 0 14px;
+}
+.about-list dt {
+  color: var(--ink-2);
+}
+.about-list dd {
+  margin: 0;
+  font-family: var(--mono);
+}
+.info-notice {
+  position: fixed;
+  z-index: 160;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.info-notice:empty {
+  padding: 0;
 }
 
 /* ── consent banner ── */

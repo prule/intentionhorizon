@@ -4,6 +4,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import * as IH from '../data/store';
+import { InfoItems, type InfoPanel } from './AppInfo';
 import { Icon } from './Icon';
 
 // ── animated circle toggle ──
@@ -487,7 +488,11 @@ export function DragList<T>({
 }
 
 // ── tab bar ──
-export function TabBar({ tab, setTab }: { tab: string; setTab: (tab: string) => void }) {
+export function TabBar({
+  tab,
+  setTab,
+  openMore,
+}: Readonly<{ tab: string; setTab: (tab: string) => void; openMore: () => void }>) {
   const tabs = [
     { id: 'entry', label: 'Journal', icon: Icon.entry },
     { id: 'analytics', label: 'Insights', icon: Icon.analytics },
@@ -510,6 +515,15 @@ export function TabBar({ tab, setTab }: { tab: string; setTab: (tab: string) => 
           </button>
         );
       })}
+      <button
+        className="ih-btn tab"
+        data-testid="tab-more"
+        aria-haspopup="dialog"
+        onClick={openMore}
+      >
+        <Icon.more />
+        <span className="tab-label">More</span>
+      </button>
     </div>
   );
 }
@@ -536,11 +550,13 @@ export function Sidebar({
   tab,
   setTab,
   openGuide,
-}: {
+  setPanel,
+}: Readonly<{
   tab: string;
   setTab: (tab: string) => void;
   openGuide: () => void;
-}) {
+  setPanel: (panel: InfoPanel) => void;
+}>) {
   const items = [
     { id: 'entry', label: 'Journal', icon: Icon.entry },
     { id: 'analytics', label: 'Insights', icon: Icon.analytics },
@@ -597,6 +613,7 @@ export function Sidebar({
           <Icon.help />
           <span>User guide</span>
         </button>
+        <InfoItems setPanel={setPanel} />
       </nav>
       <div className="sidebar-foot">
         Saved on this device.

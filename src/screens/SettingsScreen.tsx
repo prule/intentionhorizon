@@ -12,7 +12,6 @@ import {
   type DragHandleProps,
 } from '../components/ui';
 import { getStoredConsent, setConsent } from '../consent';
-import { formatVersion } from '../version';
 
 function ColorPicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   return (
@@ -894,28 +893,6 @@ export function SettingsScreen({
             danger
           />
         )}
-      </div>
-
-      <div
-        data-testid="app-version"
-        style={{
-          padding: '18px 14px 0',
-          textAlign: 'center',
-          fontSize: 12,
-          color: 'var(--ink-3)',
-          letterSpacing: '0.01em',
-        }}
-      >
-        <h2 style={{ margin: 0, fontSize: 'inherit', fontWeight: 600 }}>About Intention Horizon</h2>
-        <div>Version {formatVersion(__APP_VERSION__, __GIT_SHA__)}</div>
-        <a
-          href="https://github.com/prule/intentionhorizon"
-          target="_blank"
-          rel="noreferrer"
-          style={{ color: 'inherit' }}
-        >
-          Source on GitHub
-        </a>
       </div>
 
       <IntentionEditor

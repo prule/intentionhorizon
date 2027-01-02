@@ -6,6 +6,7 @@
 import React from 'react';
 import * as IH from './data/store';
 import { TabBar, Sidebar, useMedia } from './components/ui';
+import { AppInfo, type InfoPanel } from './components/AppInfo';
 import { ConsentBanner } from './components/ConsentBanner';
 import { UpdateBanner } from './components/UpdateBanner';
 import { EntryScreen } from './screens/EntryScreen';
@@ -51,6 +52,7 @@ export default function App() {
   const [tab, setTabState] = React.useState<string>(initialTab);
   const [version, setVersion] = React.useState(0);
   const [guideOpen, setGuideOpen] = React.useState(false);
+  const [panel, setPanel] = React.useState<InfoPanel | null>(null);
   const bump = React.useCallback(() => setVersion((v) => v + 1), []);
   const openGuide = React.useCallback(() => setGuideOpen(true), []);
 
@@ -94,10 +96,13 @@ export default function App() {
 
   const guide = guideOpen ? <Guide onClose={() => setGuideOpen(false)} /> : null;
 
+  // Keyed, so a feedback draft survives the switch between the two layouts.
+  const info = <AppInfo key="info" panel={panel} setPanel={setPanel} openGuide={openGuide} />;
+
   if (desktop) {
     return (
       <div className="app-shell" style={{ display: 'flex' }}>
-        <Sidebar tab={tab} setTab={setTab} openGuide={openGuide} />
+        <Sidebar tab={tab} setTab={setTab} openGuide={openGuide} setPanel={setPanel} />
         <main style={{ flex: 1, minWidth: 0, display: 'flex', justifyContent: 'center' }}>
           <div
             style={{
@@ -115,6 +120,7 @@ export default function App() {
           </div>
         </main>
         {guide}
+        {info}
         <ConsentBanner />
         <UpdateBanner />
       </div>
@@ -134,8 +140,9 @@ export default function App() {
       >
         {screen}
       </div>
-      <TabBar tab={tab} setTab={setTab} />
+      <TabBar tab={tab} setTab={setTab} openMore={() => setPanel('more')} />
       {guide}
+      {info}
       <ConsentBanner />
       <UpdateBanner />
     </div>
