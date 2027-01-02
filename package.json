@@ -1,7 +1,7 @@
 {
   "name": "intention-horizon",
   "private": true,
-  "version": "1.118.0",
+  "version": "1.119.0",
   "type": "module",
   "description": "Define intentions, tick them off, and watch your horizon.",
   "scripts": {
